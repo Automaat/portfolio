@@ -24,18 +24,16 @@ const navLinks = [
 >
   <div class="bg-[color:var(--bg)]/85 backdrop-blur-md border-b rule-line">
     <nav class="container-custom py-4 flex items-center justify-between gap-6">
-      {
-        showLogo ? (
-          <a
-            href={localePath(locale, '/')}
-            class="logo font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[color:var(--text)]"
-          >
-            marcin skalski
-          </a>
-        ) : (
-          <span aria-hidden="true" />
-        )
-      }
+      {showLogo ? (
+        <a
+          href={localePath(locale, '/')}
+          class="logo font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[color:var(--text)]"
+        >
+          marcin skalski
+        </a>
+      ) : (
+        <span aria-hidden="true" />
+      )}
 
       <button
         id="mobile-menu-toggle"
@@ -52,21 +50,17 @@ const navLinks = [
         id="mobile-menu"
         class="hidden desktop:flex desktop:items-center desktop:gap-10 absolute desktop:relative top-full left-0 w-full desktop:w-auto bg-[color:var(--bg)] desktop:bg-transparent p-6 desktop:p-0 border-b rule-line desktop:border-0"
       >
-        <ul
-          class="flex flex-col desktop:flex-row gap-6 desktop:gap-8 text-[12px] tracking-[0.14em] uppercase font-mono"
-        >
-          {
-            navLinks.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  class="text-[color:var(--text)] hover:opacity-70 transition-opacity"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
+        <ul class="flex flex-col desktop:flex-row gap-6 desktop:gap-8 text-[12px] tracking-[0.14em] uppercase font-mono">
+          {navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-[color:var(--text)] hover:opacity-70 transition-opacity"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div class="flex items-center gap-5 mt-6 desktop:mt-0">

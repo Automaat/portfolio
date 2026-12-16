@@ -44,20 +44,18 @@ const items = images.map((img, i) => {
 ---
 
 <div class:list={['gallery', layout === 'masonry' && 'gallery--masonry']}>
-  {
-    items.map((item, i) => (
-      <button
-        type="button"
-        class:list={['gallery-item group', item.span === 2 && 'gallery-item--wide']}
-        style={`aspect-ratio: ${item.aspect};`}
-        data-lightbox-trigger
-        data-index={i}
-        aria-label={`Open ${item.alt} in lightbox`}
-      >
-        <img src={item.src} alt={item.alt} loading="lazy" decoding="async" class="gallery-image" />
-      </button>
-    ))
-  }
+  {items.map((item, i) => (
+    <button
+      type="button"
+      class:list={['gallery-item group', item.span === 2 && 'gallery-item--wide']}
+      style={`aspect-ratio: ${item.aspect};`}
+      data-lightbox-trigger
+      data-index={i}
+      aria-label={`Open ${item.alt} in lightbox`}
+    >
+      <img src={item.src} alt={item.alt} loading="lazy" decoding="async" class="gallery-image" />
+    </button>
+  ))}
 </div>
 
 <div
@@ -68,9 +66,15 @@ const items = images.map((img, i) => {
   aria-label="Image viewer"
   hidden
 >
-  <button class="lightbox-close" type="button" aria-label="Close">×</button>
-  <button class="lightbox-prev" type="button" aria-label="Previous image">‹</button>
-  <button class="lightbox-next" type="button" aria-label="Next image">›</button>
+  <button class="lightbox-close" type="button" aria-label="Close">
+    ×
+  </button>
+  <button class="lightbox-prev" type="button" aria-label="Previous image">
+    ‹
+  </button>
+  <button class="lightbox-next" type="button" aria-label="Next image">
+    ›
+  </button>
   <figure class="lightbox-figure">
     <img class="lightbox-image" alt="" />
     <figcaption class="lightbox-caption" aria-live="polite"></figcaption>

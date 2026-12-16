@@ -3,7 +3,7 @@ import netlify from '@astrojs/netlify';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://mskalski.netlify.app',
+  site: 'https://portfolio.skalskimarcin33.workers.dev',
   output: 'static',
   adapter: netlify(),
   i18n: {

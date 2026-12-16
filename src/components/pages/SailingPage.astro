@@ -168,7 +168,9 @@ const yachtPhotos = ratios.map((ratio, i) => ({
         <div class="border-t rule-line" data-reveal data-reveal-delay="100">
           <p class="eyebrow pt-6">{copy.certifications}</p>
           <ul class="mt-4">
-            {copy.credentials.map((c) => <li class="border-b rule-line py-4 text-base">{c}</li>)}
+            {copy.credentials.map((c) => (
+              <li class="border-b rule-line py-4 text-base">{c}</li>
+            ))}
           </ul>
         </div>
       </div>
@@ -185,20 +187,18 @@ const yachtPhotos = ratios.map((ratio, i) => ({
       </div>
 
       <div class="grid gap-0 border-t rule-line">
-        {
-          copy.serviceEntries.map((s, i) => (
-            <div
-              class="border-b rule-line py-8 grid gap-4 desktop:grid-cols-[0.4fr_0.6fr] desktop:gap-12"
-              data-reveal
-              data-reveal-delay={`${i * 80}`}
-            >
-              <h3 class="font-display text-2xl desktop:text-3xl leading-[1.1]">
-                {String(i + 1).padStart(2, '0')} — {s.title}
-              </h3>
-              <p class="text-muted text-lg leading-relaxed">{s.description}</p>
-            </div>
-          ))
-        }
+        {copy.serviceEntries.map((s, i) => (
+          <div
+            class="border-b rule-line py-8 grid gap-4 desktop:grid-cols-[0.4fr_0.6fr] desktop:gap-12"
+            data-reveal
+            data-reveal-delay={`${i * 80}`}
+          >
+            <h3 class="font-display text-2xl desktop:text-3xl leading-[1.1]">
+              {String(i + 1).padStart(2, '0')} — {s.title}
+            </h3>
+            <p class="text-muted text-lg leading-relaxed">{s.description}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -216,17 +216,13 @@ const yachtPhotos = ratios.map((ratio, i) => ({
   </section>
 
   <section class="surface border-t rule-line">
-    <div
-      class="container-custom py-20 desktop:py-32 flex flex-col gap-8 desktop:flex-row desktop:items-end desktop:justify-between"
-    >
+    <div class="container-custom py-20 desktop:py-32 flex flex-col gap-8 desktop:flex-row desktop:items-end desktop:justify-between">
       <div class="max-w-2xl" data-reveal>
         <p class="eyebrow">{copy.nextStep}</p>
         <h2 class="mt-4 font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.02]">
           {copy.ctaHeading}
         </h2>
-        <p class="mt-6 text-lg text-muted">
-          {copy.ctaText}
-        </p>
+        <p class="mt-6 text-lg text-muted">{copy.ctaText}</p>
       </div>
       <a href={localePath(locale, '/contact')} class="self-start btn-solid">
         {copy.ctaButton}

@@ -43,14 +43,12 @@ const fallbackHref = videoId ? `https://www.youtube.com/watch?v=${videoId}` : ch
       </svg>
     </button>
   </div>
-  {
-    (title || caption) && (
-      <figcaption class="mt-4">
-        <p class="font-display text-xl desktop:text-2xl leading-[1.15]">{title}</p>
-        {caption && <p class="mt-1 text-sm text-muted">{caption}</p>}
-      </figcaption>
-    )
-  }
+  {(title || caption) && (
+    <figcaption class="mt-4">
+      <p class="font-display text-xl desktop:text-2xl leading-[1.15]">{title}</p>
+      {caption && <p class="mt-1 text-sm text-muted">{caption}</p>}
+    </figcaption>
+  )}
 </figure>
 
 <style>

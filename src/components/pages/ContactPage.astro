@@ -93,7 +93,9 @@ const copy = {
           <div class="border-t rule-line pt-8">
             <p class="eyebrow mb-4">{copy.usefulDetail}</p>
             <ul class="space-y-2 text-sm">
-              {copy.details.map((d) => <li>{d}</li>)}
+              {copy.details.map((d) => (
+                <li>{d}</li>
+              ))}
             </ul>
           </div>
         </aside>
@@ -103,9 +105,7 @@ const copy = {
           <h2 class="mt-3 font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] max-w-2xl">
             {copy.formHeading}
           </h2>
-          <p class="mt-4 text-muted max-w-xl">
-            {copy.formIntro}
-          </p>
+          <p class="mt-4 text-muted max-w-xl">{copy.formIntro}</p>
 
           <div class="mt-12">
             <ContactForm locale={locale} />

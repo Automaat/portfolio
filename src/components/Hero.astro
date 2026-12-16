@@ -47,11 +47,9 @@ const contentMaxWidth = align === 'center' ? 'max-w-3xl' : 'max-w-5xl';
 
 <section class:list={['relative isolate overflow-hidden bg-black text-white', minHeight]}>
   <picture class="absolute inset-0">
-    {
-      imageMobileWebp && (
-        <source media="(max-width: 768px)" srcset={imageMobileWebp} type="image/webp" />
-      )
-    }
+    {imageMobileWebp && (
+      <source media="(max-width: 768px)" srcset={imageMobileWebp} type="image/webp" />
+    )}
     {imageMobile && <source media="(max-width: 768px)" srcset={imageMobile} />}
     {imageWebp && <source srcset={imageWebp} type="image/webp" />}
     <img
@@ -68,36 +66,27 @@ const contentMaxWidth = align === 'center' ? 'max-w-3xl' : 'max-w-5xl';
 
   {overlay !== 'none' && <div class:list={['absolute inset-0', overlayClass]} />}
 
-  {
-    hasContent && (
-      <div
-        class:list={[
-          'container-custom relative flex',
-          minHeight,
-          layoutClass,
-          'py-24 desktop:py-32',
-        ]}
-      >
-        <div class={contentMaxWidth}>
-          {eyebrow && (
-            <p class="mb-5 text-[11px] font-medium uppercase font-mono tracking-[0.18em] text-white/70">
-              {eyebrow}
-            </p>
-          )}
-          {title && (
-            <h1 class="font-display font-medium leading-[0.95] text-white text-[clamp(2.75rem,8vw,7rem)]">
-              {title}
-            </h1>
-          )}
-          {subtitle && (
-            <p class="mt-6 max-w-2xl text-base leading-7 text-white/85 desktop:text-lg">
-              {subtitle}
-            </p>
-          )}
-          <slot name="cta" />
-        </div>
+  {hasContent && (
+    <div
+      class:list={['container-custom relative flex', minHeight, layoutClass, 'py-24 desktop:py-32']}
+    >
+      <div class={contentMaxWidth}>
+        {eyebrow && (
+          <p class="mb-5 text-[11px] font-medium uppercase font-mono tracking-[0.18em] text-white/70">
+            {eyebrow}
+          </p>
+        )}
+        {title && (
+          <h1 class="font-display font-medium leading-[0.95] text-white text-[clamp(2.75rem,8vw,7rem)]">
+            {title}
+          </h1>
+        )}
+        {subtitle && (
+          <p class="mt-6 max-w-2xl text-base leading-7 text-white/85 desktop:text-lg">{subtitle}</p>
+        )}
+        <slot name="cta" />
       </div>
-    )
-  }
+    </div>
+  )}
   {!hasResponsive && null}
 </section>
