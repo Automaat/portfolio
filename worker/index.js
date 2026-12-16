@@ -36,24 +36,58 @@ export class DailyMetrics extends DurableObject {
     this.sql.exec(
       'CREATE TABLE IF NOT EXISTS totals (day TEXT, page TEXT, ig INTEGER, views INTEGER, clicks INTEGER, PRIMARY KEY(day,page,ig))'
     );
+    this.sql.exec(
+      'CREATE TABLE IF NOT EXISTS campaigns (day TEXT, digest TEXT, views INTEGER, clicks INTEGER, PRIMARY KEY(day,digest))'
+    );
   }
 
-  record(page, ig, click) {
+  record(page, ig, click, digest) {
+    const today = day();
     this.sql.exec(
       'INSERT INTO totals VALUES(?,?,?,?,?) ON CONFLICT(day,page,ig) DO UPDATE SET views=views+excluded.views,clicks=clicks+excluded.clicks',
-      day(),
+      today,
       page,
       Number(ig),
       Number(!click),
       Number(click)
     );
+    if (digest) {
+      const known = this.sql
+        .exec('SELECT 1 FROM campaigns WHERE day=? AND digest=?', today, digest)
+        .toArray();
+      // Keep aggregate totals even when a flood of invented tags fills the daily budget.
+      if (
+        !known.length &&
+        this.sql.exec('SELECT count(*) AS n FROM campaigns WHERE day=?', today).one().n >= 64
+      )
+        digest = '';
+      this.sql.exec(
+        'INSERT INTO campaigns VALUES(?,?,?,?) ON CONFLICT(day,digest) DO UPDATE SET views=views+excluded.views,clicks=clicks+excluded.clicks',
+        today,
+        digest,
+        Number(!click),
+        Number(click)
+      );
+    }
+    this.sql.exec('DELETE FROM campaigns WHERE day < ?', day(27));
     this.sql.exec('DELETE FROM totals WHERE day < ?', day(27));
   }
 
   read() {
-    return this.sql
+    const rows = this.sql
       .exec('SELECT * FROM totals WHERE day >= ? ORDER BY day DESC,page,ig', day(27))
       .toArray();
+    const grouped = this.sql
+      .exec(
+        'SELECT digest,sum(views) AS views,sum(clicks) AS clicks FROM campaigns WHERE day >= ? GROUP BY digest',
+        day(27)
+      )
+      .toArray();
+    return {
+      as_of: day(),
+      rows,
+      campaigns: { partial: grouped.some((r) => !r.digest), rows: grouped.filter((r) => r.digest) },
+    };
   }
 }
 
@@ -66,10 +100,9 @@ export default {
     if (url.search) return denied();
     const store = () => env.METRICS.getByName(url.hostname);
     if (request.method === 'GET' && (await authorized(request))) {
-      return Response.json(
-        { as_of: day(), rows: await store().read() },
-        { headers: { 'cache-control': 'private, no-store' } }
-      );
+      return Response.json(await store().read(), {
+        headers: { 'cache-control': 'private, no-store' },
+      });
     }
     if (
       request.method !== 'POST' ||
@@ -80,12 +113,22 @@ export default {
       return denied();
     let body = '';
     for await (const chunk of request.body) {
-      if (chunk.length + body.length > 32) return denied();
+      if (chunk.length + body.length > 64) return denied();
       body += new TextDecoder().decode(chunk);
     }
-    const event = /^(home|trips|work|blog|contact|other):(ig|other):(view|email)$/.exec(body);
-    if (!event) return denied();
-    await store().record(event[1], event[2] === 'ig', event[3] === 'email');
+    const event =
+      /^(home|trips|work|blog|contact|other):(ig|other):(view|email)(?::([a-f0-9]{32}))?$/.exec(
+        body
+      );
+    if (!event || (event[4] && event[2] !== 'ig')) return denied();
+    let digest;
+    if (event[4]) {
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(event[4]));
+      digest = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join(
+        ''
+      );
+    }
+    await store().record(event[1], event[2] === 'ig', event[3] === 'email', digest);
     return new Response(null, { status: 204 });
   },
 };

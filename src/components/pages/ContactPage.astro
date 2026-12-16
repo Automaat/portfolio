@@ -9,6 +9,7 @@ interface Props {
 
 const { locale } = Astro.props;
 
+const netlify = process.env.NETLIFY === 'true';
 const copy = {
   en: {
     title: 'Contact | Marcin Skalski',
@@ -23,6 +24,10 @@ const copy = {
     availability: 'Europe-based. Available worldwide.',
     usefulDetail: 'Useful detail',
     details: ['Project type', 'Location and dates', 'Needed outputs', 'Budget range'],
+    draft: 'Prepare an email',
+    draftInfo:
+      'Open a brief in your email app, edit it and send it there. You can remove the campaign code from the subject. If the app does not open, email me directly.',
+    subject: 'Photography project',
     formEyebrow: 'Inquiry form',
     formHeading: 'Enough detail to judge fit fast.',
     formIntro: 'The more specific the brief, the faster I can respond with approach and next step.',
@@ -45,11 +50,21 @@ const copy = {
       'Potrzebne materiały',
       'Przedział budżetu',
     ],
+    draft: 'Przygotuj e-mail',
+    draftInfo:
+      'Otwórz szkic w aplikacji pocztowej, uzupełnij go i wyślij. Kod kampanii w temacie możesz usunąć. Jeśli szkic się nie otworzy, napisz na podany adres.',
+    subject: 'Projekt fotograficzny',
     formEyebrow: 'Formularz zapytania',
     formHeading: 'Tyle szczegółów, by szybko ocenić fit.',
     formIntro: 'Im konkretniejszy brief, tym szybciej odpowiem z podejściem i kolejnym krokiem.',
   },
 }[locale];
+const brief = copy.details.map((detail) => detail + ': ').join('\r\n\r\n');
+const mail =
+  'mailto:marcin@skalski.com?subject=' +
+  encodeURIComponent(copy.subject) +
+  '&body=' +
+  encodeURIComponent(brief);
 ---
 
 <Layout title={copy.title} description={copy.description} locale={locale}>
@@ -101,14 +116,26 @@ const copy = {
         </aside>
 
         <div data-reveal data-reveal-delay="120">
-          <p class="eyebrow">{copy.formEyebrow}</p>
+          <p class="eyebrow">{netlify ? copy.formEyebrow : copy.draft}</p>
           <h2 class="mt-3 font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] max-w-2xl">
             {copy.formHeading}
           </h2>
           <p class="mt-4 text-muted max-w-xl">{copy.formIntro}</p>
 
           <div class="mt-12">
-            <ContactForm locale={locale} />
+            {netlify ? (
+              <ContactForm locale={locale} />
+            ) : (
+              <>
+                <a
+                  class="inline-block bg-[var(--text)] text-[var(--bg)] px-8 py-4 hover:opacity-80"
+                  href={mail}
+                >
+                  {copy.draft}
+                </a>
+                <p class="mt-4 text-sm text-muted max-w-xl">{copy.draftInfo}</p>
+              </>
+            )}
           </div>
         </div>
       </div>
