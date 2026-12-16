@@ -4,7 +4,7 @@ The static site sends one optional same-origin event on load and one per click o
 
 An Instagram event requires a single `utm_source=instagram` or, in the absence of that parameter, an Instagram referrer. Attribution ends on navigation. Email clicks do not confirm enquiries or sales. Counts can include repeat visits and automated requests.
 
-The Cloudflare Worker routes only `/_metrics` ahead of assets. A SQLite Durable Object per hostname keeps daily aggregates and drops rows older than the 28-day UTC window on writes. Previews and production have separate counters. The read endpoint returns only the current window.
+The Cloudflare Worker routes only `/_metrics` ahead of assets. A SQLite Durable Object per hostname keeps daily aggregates and drops rows older than the 28-day UTC window on writes. Only the production hostname sends measurements. Branch previews serve static assets without binding a production database. The test job runs the Worker in Miniflare with a temporary signing key. The read endpoint returns only the current window.
 
 ## Reading from Lightdesk
 

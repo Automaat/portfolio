@@ -86,7 +86,7 @@ const alternateURL = Astro.site ? new URL(alternate.href, Astro.site) : undefine
     </script>
     <script>
       import { startMetrics } from '../metrics';
-      startMetrics();
+      if (location.origin === 'https://portfolio.skalskimarcin33.workers.dev') startMetrics();
     </script>
   </head>
   <body class={fullScreen ? 'overflow-hidden h-screen' : ''}>
