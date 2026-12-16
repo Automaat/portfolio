@@ -58,15 +58,13 @@ const alternateURL = Astro.site ? new URL(alternate.href, Astro.site) : undefine
 
     {canonicalURL && <link rel="alternate" hreflang={locale} href={canonicalURL} />}
     {alternateURL && <link rel="alternate" hreflang={alternate.locale} href={alternateURL} />}
-    {
-      canonicalURL && (
-        <link
-          rel="alternate"
-          hreflang="x-default"
-          href={locale === 'en' ? canonicalURL : alternateURL}
-        />
-      )
-    }
+    {canonicalURL && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={locale === 'en' ? canonicalURL : alternateURL}
+      />
+    )}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -85,6 +83,10 @@ const alternateURL = Astro.site ? new URL(alternate.href, Astro.site) : undefine
           /* ignore storage errors */
         }
       })();
+    </script>
+    <script>
+      import { startMetrics } from '../metrics';
+      startMetrics();
     </script>
   </head>
   <body class={fullScreen ? 'overflow-hidden h-screen' : ''}>

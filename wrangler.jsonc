@@ -1,7 +1,14 @@
 {
   "name": "portfolio",
   "compatibility_date": "2026-06-12",
+  "main": "./worker/index.js",
+  "durable_objects": {
+    "bindings": [{ "name": "METRICS", "class_name": "DailyMetrics" }],
+  },
+  "migrations": [{ "tag": "metrics-v1", "new_sqlite_classes": ["DailyMetrics"] }],
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/_metrics"],
     "directory": "./dist",
   },
 }

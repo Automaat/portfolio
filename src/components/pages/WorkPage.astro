@@ -55,56 +55,54 @@ const projects = trips.sort((a, b) => tripTime(b.data.date) - tripTime(a.data.da
   <section class="surface">
     <div class="container-custom py-12 desktop:py-20">
       <div class="grid gap-y-16 desktop:gap-y-28">
-        {
-          projects.map((trip, i) => {
-            const isReversed = i % 2 === 1;
-            return (
-              <a
-                href={localePath(locale, `/trips/${entrySlug(trip.id)}`)}
-                class="project-row group"
-                data-reveal
-                data-reveal-delay={`${i * 80}`}
+        {projects.map((trip, i) => {
+          const isReversed = i % 2 === 1;
+          return (
+            <a
+              href={localePath(locale, `/trips/${entrySlug(trip.id)}`)}
+              class="project-row group"
+              data-reveal
+              data-reveal-delay={`${i * 80}`}
+            >
+              <div
+                class:list={[
+                  'project-grid grid gap-8 desktop:gap-16 items-end',
+                  isReversed ? 'project-grid--reverse' : '',
+                ]}
               >
-                <div
-                  class:list={[
-                    'project-grid grid gap-8 desktop:gap-16 items-end',
-                    isReversed ? 'project-grid--reverse' : '',
-                  ]}
-                >
-                  <div class="project-image-wrap">
-                    <div class="project-image">
-                      <img
-                        src={trip.data.thumbnail}
-                        alt={trip.data.title}
-                        loading={i < 2 ? 'eager' : 'lazy'}
-                        decoding="async"
-                      />
-                    </div>
-                  </div>
-
-                  <div class="project-meta">
-                    <p class="eyebrow">
-                      {trip.data.format} · {trip.data.date}
-                    </p>
-                    <h2 class="mt-4 font-display text-[clamp(2rem,4vw,3.75rem)] leading-[1.02]">
-                      {trip.data.title}
-                    </h2>
-                    <p class="mt-3 text-sm uppercase tracking-[0.18em] text-subtle">
-                      {trip.data.location}
-                    </p>
-                    <p class="mt-6 text-base text-muted max-w-md leading-relaxed">
-                      {trip.data.description}
-                    </p>
-
-                    <span class="mt-7 inline-flex items-center gap-2 label-mono underline underline-offset-8 group-hover:opacity-70 transition-opacity">
-                      {copy.openCase} <span aria-hidden="true">→</span>
-                    </span>
+                <div class="project-image-wrap">
+                  <div class="project-image">
+                    <img
+                      src={trip.data.thumbnail}
+                      alt={trip.data.title}
+                      loading={i < 2 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
                   </div>
                 </div>
-              </a>
-            );
-          })
-        }
+
+                <div class="project-meta">
+                  <p class="eyebrow">
+                    {trip.data.format} · {trip.data.date}
+                  </p>
+                  <h2 class="mt-4 font-display text-[clamp(2rem,4vw,3.75rem)] leading-[1.02]">
+                    {trip.data.title}
+                  </h2>
+                  <p class="mt-3 text-sm uppercase tracking-[0.18em] text-subtle">
+                    {trip.data.location}
+                  </p>
+                  <p class="mt-6 text-base text-muted max-w-md leading-relaxed">
+                    {trip.data.description}
+                  </p>
+
+                  <span class="mt-7 inline-flex items-center gap-2 label-mono underline underline-offset-8 group-hover:opacity-70 transition-opacity">
+                    {copy.openCase} <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>

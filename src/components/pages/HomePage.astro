@@ -80,15 +80,13 @@ const rows = [
 ---
 
 <Layout title={copy.title} description={copy.description} headerLogo={false} locale={locale}>
-  <section
-    class="container-custom pt-10 desktop:pt-16 pb-8 flex flex-col min-h-[calc(100svh-4rem)] desktop:min-h-[calc(100svh-5rem)]"
-  >
+  <section class="container-custom pt-10 desktop:pt-16 pb-8 flex flex-col min-h-[calc(100svh-4rem)] desktop:min-h-[calc(100svh-5rem)]">
     <div class="flex-1 flex items-center">
       <h1 class="masthead w-full font-display uppercase">
         <span class="masthead-l1 block">Marcin</span>
-        <span class="masthead-l2 block italic"
-          >Skalski<span class="masthead-dot text-[color:var(--accent)]">.</span></span
-        >
+        <span class="masthead-l2 block italic">
+          Skalski<span class="masthead-dot text-[color:var(--accent)]">.</span>
+        </span>
       </h1>
     </div>
     <div class="mt-10 flex flex-wrap justify-between gap-3">
@@ -105,18 +103,16 @@ const rows = [
     </div>
 
     <div class="border-t border-[color:var(--text)]">
-      {
-        rows.map((row) => (
-          <a class="row group" href={row.href} data-image={row.image} data-reveal>
-            <span class="label-mono text-muted">{row.index}</span>
-            <span class="row-title font-display">{row.title}</span>
-            <span class="label-mono text-muted hidden tablet:block">
-              {row.meta.replace(/\s*·\s*[^·]*$/, '')}
-            </span>
-            <span class="label-mono text-muted text-right">{row.year}</span>
-          </a>
-        ))
-      }
+      {rows.map((row) => (
+        <a class="row group" href={row.href} data-image={row.image} data-reveal>
+          <span class="label-mono text-muted">{row.index}</span>
+          <span class="row-title font-display">{row.title}</span>
+          <span class="label-mono text-muted hidden tablet:block">
+            {row.meta.replace(/\s*·\s*[^·]*$/, '')}
+          </span>
+          <span class="label-mono text-muted text-right">{row.year}</span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -138,7 +134,9 @@ const rows = [
   </section>
 
   <section class="container-custom py-[12vh]">
-    <p class="eyebrow" data-reveal>{copy.newProjects}</p>
+    <p class="eyebrow" data-reveal>
+      {copy.newProjects}
+    </p>
     <a
       href="mailto:marcin@skalski.com"
       class="contact-mail mt-6 inline-block font-display leading-none"

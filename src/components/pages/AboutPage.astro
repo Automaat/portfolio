@@ -151,20 +151,18 @@ const copy = {
       </div>
 
       <div class="grid gap-0 border-t rule-line">
-        {
-          copy.strengthEntries.map((item, i) => (
-            <div
-              class="border-b rule-line py-8 grid gap-4 desktop:grid-cols-[0.4fr_0.6fr] desktop:gap-12"
-              data-reveal
-              data-reveal-delay={`${i * 100}`}
-            >
-              <h3 class="font-display text-2xl desktop:text-3xl leading-[1.1]">
-                {String(i + 1).padStart(2, '0')} — {item.title}
-              </h3>
-              <p class="text-muted text-lg leading-relaxed">{item.description}</p>
-            </div>
-          ))
-        }
+        {copy.strengthEntries.map((item, i) => (
+          <div
+            class="border-b rule-line py-8 grid gap-4 desktop:grid-cols-[0.4fr_0.6fr] desktop:gap-12"
+            data-reveal
+            data-reveal-delay={`${i * 100}`}
+          >
+            <h3 class="font-display text-2xl desktop:text-3xl leading-[1.1]">
+              {String(i + 1).padStart(2, '0')} — {item.title}
+            </h3>
+            <p class="text-muted text-lg leading-relaxed">{item.description}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

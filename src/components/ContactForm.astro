@@ -47,7 +47,9 @@ const budgets = [
   </p>
 
   <div class="form-group">
-    <label for="name" class="form-label">{t('form.name')}</label>
+    <label for="name" class="form-label">
+      {t('form.name')}
+    </label>
     <input
       type="text"
       id="name"
@@ -59,7 +61,9 @@ const budgets = [
   </div>
 
   <div class="form-group">
-    <label for="email" class="form-label">{t('form.email')}</label>
+    <label for="email" class="form-label">
+      {t('form.email')}
+    </label>
     <input
       type="email"
       id="email"
@@ -72,25 +76,35 @@ const budgets = [
 
   <div class="form-grid">
     <div class="form-group">
-      <label for="project-type" class="form-label">{t('form.projectType')}</label>
+      <label for="project-type" class="form-label">
+        {t('form.projectType')}
+      </label>
       <select id="project-type" name="projectType" required class="form-input form-select">
         <option value="">{t('form.projectTypePlaceholder')}</option>
-        {projectTypes.map((o) => <option value={o.value}>{o.label}</option>)}
+        {projectTypes.map((o) => (
+          <option value={o.value}>{o.label}</option>
+        ))}
       </select>
     </div>
 
     <div class="form-group">
-      <label for="budget" class="form-label">{t('form.budget')}</label>
+      <label for="budget" class="form-label">
+        {t('form.budget')}
+      </label>
       <select id="budget" name="budget" required class="form-input form-select">
         <option value="">{t('form.budgetPlaceholder')}</option>
-        {budgets.map((o) => <option value={o.value}>{o.label}</option>)}
+        {budgets.map((o) => (
+          <option value={o.value}>{o.label}</option>
+        ))}
       </select>
     </div>
   </div>
 
   <div class="form-grid">
     <div class="form-group">
-      <label for="location" class="form-label">{t('form.location')}</label>
+      <label for="location" class="form-label">
+        {t('form.location')}
+      </label>
       <input
         type="text"
         id="location"
@@ -102,7 +116,9 @@ const budgets = [
     </div>
 
     <div class="form-group">
-      <label for="timeline" class="form-label">{t('form.timeline')}</label>
+      <label for="timeline" class="form-label">
+        {t('form.timeline')}
+      </label>
       <input
         type="text"
         id="timeline"
@@ -115,28 +131,36 @@ const budgets = [
   </div>
 
   <div class="form-group">
-    <label for="deliverables" class="form-label">{t('form.deliverables')}</label>
+    <label for="deliverables" class="form-label">
+      {t('form.deliverables')}
+    </label>
     <textarea
       id="deliverables"
       name="deliverables"
       required
       rows="4"
       class="form-input form-textarea"
-      placeholder={t('form.deliverablesPlaceholder')}></textarea>
+      placeholder={t('form.deliverablesPlaceholder')}
+    ></textarea>
   </div>
 
   <div class="form-group">
-    <label for="message" class="form-label">{t('form.message')}</label>
+    <label for="message" class="form-label">
+      {t('form.message')}
+    </label>
     <textarea
       id="message"
       name="message"
       required
       rows="6"
       class="form-input form-textarea"
-      placeholder={t('form.messagePlaceholder')}></textarea>
+      placeholder={t('form.messagePlaceholder')}
+    ></textarea>
   </div>
 
-  <button type="submit" class="form-submit">{t('form.submit')}</button>
+  <button type="submit" class="form-submit">
+    {t('form.submit')}
+  </button>
 
   <div class="form-message" id="form-message"></div>
 </form>

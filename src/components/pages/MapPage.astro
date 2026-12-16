@@ -123,7 +123,7 @@ const countries = world.locations.map((loc) => {
   return {
     id: loc.id,
     path: loc.path,
-    name: countryName(loc.id, loc.name),
+    name: countryName(loc.id, loc.name ?? loc.id),
     visited,
     action: drillDown ? copy.viewStates : copy.viewDetails,
   };
@@ -236,14 +236,12 @@ const stats = [
         data-reveal
         data-reveal-delay="100"
       >
-        {
-          stats.map((s) => (
-            <div class="border-t rule-line pt-4">
-              <p class="font-display text-3xl desktop:text-4xl">{s.value}</p>
-              <p class="label-mono text-muted mt-2">{s.label}</p>
-            </div>
-          ))
-        }
+        {stats.map((s) => (
+          <div class="border-t rule-line pt-4">
+            <p class="font-display text-3xl desktop:text-4xl">{s.value}</p>
+            <p class="label-mono text-muted mt-2">{s.label}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -252,35 +250,36 @@ const stats = [
     <div class="container-custom py-12 desktop:py-20">
       <div class="map-wrap" data-reveal>
         <svg viewBox={world.viewBox} role="img" aria-label={copy.mapAria} class="region-map js-map">
-          {
-            countries.map((c) =>
-              c.visited ? (
-                <path
-                  d={c.path}
-                  data-id={c.id}
-                  data-name={c.name}
-                  class="country country--visited"
-                  tabindex="0"
-                  role="button"
-                  aria-label={`${c.name} — ${c.action}`}
-                />
-              ) : (
-                <path
-                  d={c.path}
-                  data-id={c.id}
-                  data-name={c.name}
-                  class="country"
-                  aria-hidden="true"
-                />
-              )
+          {countries.map((c) =>
+            c.visited ? (
+              <path
+                d={c.path}
+                data-id={c.id}
+                data-name={c.name}
+                class="country country--visited"
+                tabindex="0"
+                role="button"
+                aria-label={`${c.name} — ${c.action}`}
+              />
+            ) : (
+              <path
+                d={c.path}
+                data-id={c.id}
+                data-name={c.name}
+                class="country"
+                aria-hidden="true"
+              />
             )
-          }
+          )}
         </svg>
         <div class="map-tooltip" hidden></div>
         <div class="map-controls">
-          <button type="button" class="map-ctrl" data-zoom="in" aria-label={copy.zoomIn}>+</button>
-          <button type="button" class="map-ctrl" data-zoom="out" aria-label={copy.zoomOut}>−</button
-          >
+          <button type="button" class="map-ctrl" data-zoom="in" aria-label={copy.zoomIn}>
+            +
+          </button>
+          <button type="button" class="map-ctrl" data-zoom="out" aria-label={copy.zoomOut}>
+            −
+          </button>
           <button type="button" class="map-ctrl" data-zoom="reset" aria-label={copy.zoomReset}>
             ↺
           </button>
@@ -301,9 +300,13 @@ const stats = [
 
       <p class="mt-3 label-mono text-subtle">
         {copy.attribution}
-        <a href="https://mapsvg.com/maps/world" rel="license noopener" class="underline">MapSVG</a>
+        <a href="https://mapsvg.com/maps/world" rel="license noopener" class="underline">
+          MapSVG
+        </a>
         —
-        <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">
+          CC BY 4.0
+        </a>
       </p>
     </div>
   </section>
@@ -320,75 +323,84 @@ const stats = [
 
       <div class="map-wrap desktop:max-w-4xl" data-reveal>
         <svg viewBox={usa.viewBox} role="img" aria-label={copy.usAria} class="region-map js-map">
-          {
-            states.map((s) =>
-              s.visited ? (
-                <path
-                  d={s.path}
-                  data-id={s.id}
-                  data-name={s.name}
-                  class="country country--visited"
-                  tabindex="0"
-                  role="button"
-                  aria-label={`${s.name} — ${copy.viewDetails}`}
-                />
-              ) : (
-                <path
-                  d={s.path}
-                  data-id={s.id}
-                  data-name={s.name}
-                  class="country"
-                  aria-hidden="true"
-                />
-              )
+          {states.map((s) =>
+            s.visited ? (
+              <path
+                d={s.path}
+                data-id={s.id}
+                data-name={s.name}
+                class="country country--visited"
+                tabindex="0"
+                role="button"
+                aria-label={`${s.name} — ${copy.viewDetails}`}
+              />
+            ) : (
+              <path
+                d={s.path}
+                data-id={s.id}
+                data-name={s.name}
+                class="country"
+                aria-hidden="true"
+              />
             )
-          }
+          )}
         </svg>
         <div class="map-tooltip" hidden></div>
         <div class="map-controls">
-          <button type="button" class="map-ctrl" data-zoom="in" aria-label={copy.zoomIn}>+</button>
-          <button type="button" class="map-ctrl" data-zoom="out" aria-label={copy.zoomOut}>−</button
-          >
+          <button type="button" class="map-ctrl" data-zoom="in" aria-label={copy.zoomIn}>
+            +
+          </button>
+          <button type="button" class="map-ctrl" data-zoom="out" aria-label={copy.zoomOut}>
+            −
+          </button>
           <button type="button" class="map-ctrl" data-zoom="reset" aria-label={copy.zoomReset}>
             ↺
           </button>
         </div>
       </div>
 
-      {
-        stateRows.length > 0 && (
-          <div class="mt-12 border-t rule-line desktop:max-w-4xl">
-            {stateRows.map((s, i) => (
-              <button
-                type="button"
-                data-country-row={s.id}
-                class="w-full flex items-baseline justify-between gap-6 border-b rule-line py-5 text-left transition-opacity hover:opacity-70"
-                data-reveal
-                data-reveal-delay={`${i * 60}`}
-              >
-                <span class="font-display text-xl desktop:text-2xl">{s.name}</span>
-                <span class="label-mono text-muted shrink-0">{s.meta}</span>
-              </button>
-            ))}
-          </div>
-        )
-      }
+      {stateRows.length > 0 && (
+        <div class="mt-12 border-t rule-line desktop:max-w-4xl">
+          {stateRows.map((s, i) => (
+            <button
+              type="button"
+              data-country-row={s.id}
+              class="w-full flex items-baseline justify-between gap-6 border-b rule-line py-5 text-left transition-opacity hover:opacity-70"
+              data-reveal
+              data-reveal-delay={`${i * 60}`}
+            >
+              <span class="font-display text-xl desktop:text-2xl">{s.name}</span>
+              <span class="label-mono text-muted shrink-0">{s.meta}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 
   <section class="surface border-t rule-line">
     <div class="container-custom py-16 desktop:py-24" id="country-panel">
       <p class="eyebrow">{copy.detail}</p>
-      <p id="panel-placeholder" class="mt-4 text-lg text-muted">{copy.placeholder}</p>
+      <p id="panel-placeholder" class="mt-4 text-lg text-muted">
+        {copy.placeholder}
+      </p>
       <div id="panel-content" hidden>
         <div class="flex flex-wrap items-baseline gap-x-8 gap-y-3 mt-4">
-          <h2 id="panel-name" class="font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.05]">
-          </h2>
-          <a id="panel-trip" class="link-mono" href="#" hidden>{copy.viewTrip}</a>
+          <h2
+            id="panel-name"
+            class="font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.05]"
+          ></h2>
+          <a id="panel-trip" class="link-mono" href="#" hidden>
+            {copy.viewTrip}
+          </a>
         </div>
-        <div id="panel-photos" class="mt-10 grid gap-5 tablet:grid-cols-2 desktop:grid-cols-3">
-        </div>
-        <p id="panel-no-photos" class="mt-6 text-muted" hidden>{copy.noPhotos}</p>
+        <div
+          id="panel-photos"
+          class="mt-10 grid gap-5 tablet:grid-cols-2 desktop:grid-cols-3"
+        ></div>
+        <p id="panel-no-photos" class="mt-6 text-muted" hidden>
+          {copy.noPhotos}
+        </p>
       </div>
     </div>
   </section>
@@ -402,20 +414,18 @@ const stats = [
         </h2>
       </div>
       <div class="border-t rule-line">
-        {
-          countryRows.map((c, i) => (
-            <button
-              type="button"
-              data-country-row={c.id}
-              class="w-full flex items-baseline justify-between gap-6 border-b rule-line py-5 text-left transition-opacity hover:opacity-70"
-              data-reveal
-              data-reveal-delay={`${i * 60}`}
-            >
-              <span class="font-display text-xl desktop:text-2xl">{c.name}</span>
-              <span class="label-mono text-muted shrink-0">{c.meta}</span>
-            </button>
-          ))
-        }
+        {countryRows.map((c, i) => (
+          <button
+            type="button"
+            data-country-row={c.id}
+            class="w-full flex items-baseline justify-between gap-6 border-b rule-line py-5 text-left transition-opacity hover:opacity-70"
+            data-reveal
+            data-reveal-delay={`${i * 60}`}
+          >
+            <span class="font-display text-xl desktop:text-2xl">{c.name}</span>
+            <span class="label-mono text-muted shrink-0">{c.meta}</span>
+          </button>
+        ))}
       </div>
     </div>
   </section>
@@ -426,7 +436,6 @@ const stats = [
   id="map-data"
   set:html={JSON.stringify(panelData).replace(/</g, '\\u003c')}
 />
-
 <script>
   interface PanelPhoto {
     src: string;

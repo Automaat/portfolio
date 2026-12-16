@@ -17,32 +17,30 @@ const displayTrips = limit ? sortedTrips.slice(0, limit) : sortedTrips;
 ---
 
 <div class="trip-grid container-custom py-12 desktop:py-16">
-  {
-    displayTrips.map((trip, i) => (
-      <a
-        href={localePath(locale, `/trips/${entrySlug(trip.id)}`)}
-        class:list={['trip-card group', i % 5 === 0 && 'trip-card--lead']}
-        data-reveal
-        data-reveal-delay={`${i * 60}`}
-      >
-        <div class="trip-image">
-          <img
-            src={trip.data.thumbnail}
-            alt={trip.data.title}
-            loading={i < 2 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-        </div>
-        <div class="trip-meta">
-          {showMeta && trip.data.format && <p class="eyebrow trip-format">{trip.data.format}</p>}
-          <h3 class="trip-title">{trip.data.title}</h3>
-          <p class="trip-location">
-            {trip.data.location} · {trip.data.date}
-          </p>
-        </div>
-      </a>
-    ))
-  }
+  {displayTrips.map((trip, i) => (
+    <a
+      href={localePath(locale, `/trips/${entrySlug(trip.id)}`)}
+      class:list={['trip-card group', i % 5 === 0 && 'trip-card--lead']}
+      data-reveal
+      data-reveal-delay={`${i * 60}`}
+    >
+      <div class="trip-image">
+        <img
+          src={trip.data.thumbnail}
+          alt={trip.data.title}
+          loading={i < 2 ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      </div>
+      <div class="trip-meta">
+        {showMeta && trip.data.format && <p class="eyebrow trip-format">{trip.data.format}</p>}
+        <h3 class="trip-title">{trip.data.title}</h3>
+        <p class="trip-location">
+          {trip.data.location} · {trip.data.date}
+        </p>
+      </div>
+    </a>
+  ))}
 </div>
 
 <style>

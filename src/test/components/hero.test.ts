@@ -2,16 +2,19 @@ import { describe, it, expect } from 'vitest';
 
 describe('Hero Component Props', () => {
   it('determines responsive mode correctly', () => {
+    function responsive(...images: (string | undefined)[]) {
+      return images.some(Boolean);
+    }
     // With mobile images
-    const responsive1 = !!(undefined || undefined || '/mobile.webp');
+    const responsive1 = responsive(undefined, undefined, '/mobile.webp');
     expect(responsive1).toBe(true);
 
     // With webp
-    const responsive2 = !!(undefined || '/desktop.webp' || undefined);
+    const responsive2 = responsive(undefined, '/desktop.webp', undefined);
     expect(responsive2).toBe(true);
 
     // Without any optional images
-    const responsive3 = !!(undefined || undefined || undefined);
+    const responsive3 = responsive(undefined, undefined, undefined);
     expect(responsive3).toBe(false);
   });
 
